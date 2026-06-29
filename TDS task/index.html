@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>🐙 GitHub Profile Explorer</h2>
+    </div>
+
+    <div class="container">
+
+        <div class="search-box">
+            <h3>Search GitHub User</h3>
+            <div class="input-wrapper">
+                <input type="text" id="searchInput" placeholder="Enter username..." />
+                <button id="clearBtn" onclick="clearSearch()" style="display:none;">✕</button>
+            </div>
+            <button onclick="searchUser()" class="search-btn">Search</button>
+            <p id="errorMsg" class="error-msg"></p>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeBox" class="welcome-box">
+            <div class="welcome-icon">🐱</div>
+            <h3>Search for a GitHub user</h3>
+            <p>Type any GitHub username above to see their profile, repositories and stats.</p>
+        </div>
+
+        <div id="loader" class="loader" style="display:none;">
+            <p>Loading<span id="dots"></span></p>
+        </div>
+
+        <div id="profileCard" class="profile-card" style="display:none;">
+
+            <div class="profile-top">
+                <img id="avatar" src="" alt="avatar" class="avatar-img" />
+                <div class="profile-info">
+                    <h2 id="fullName"></h2>
+                    <p id="loginName" class="username"></p>
+                    <p id="bio" class="bio-text"></p>
+                    <p id="location"></p>
+                    <p id="company"></p>
+                    <p id="blog"></p>
+                    <p id="joinedDate" class="joined-date"></p>
+                    <a id="githubLink" href="#" target="_blank" class="github-btn">View Profile on GitHub</a>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <h3 id="repos">0</h3>
+                    <p>Repositories</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="followers">0</h3>
+                    <p>Followers</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="following">0</h3>
+                    <p>Following</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="totalStars">0</h3>
+                    <p>Total Stars</p>
+                </div>
+            </div>
+
+            <div id="langBox" class="lang-box" style="display:none;">
+                <p>⭐ Most Used Language: <span id="topLang" class="lang-badge"></span></p>
+            </div>
+
+            <div class="repos-section">
+                <h3>Top Repositories</h3>
+                <div id="reposList"></div>
+                <br>
+                <a id="allReposLink" href="#" target="_blank" class="see-all-btn">See All Repos →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>Made with ❤️ by Gopal Raj Lohiya &nbsp;|&nbsp; Uses GitHub API</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
